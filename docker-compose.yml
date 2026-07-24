@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  risk-chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: risk-register-chatbot
+    restart: unless-stopped
+    network_mode: "host"
+    env_file:
+      - .env
+    volumes:
+      - ./chroma_db:/app/chroma_db
